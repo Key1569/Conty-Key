@@ -2,6 +2,8 @@
 
 [![Conty CI](https://github.com/Kron4ek/Conty/actions/workflows/conty.yml/badge.svg)](https://github.com/Kron4ek/Conty/actions/workflows/conty.yml) [![Utils CI](https://github.com/Kron4ek/Conty/actions/workflows/utils.yml/badge.svg)](https://github.com/Kron4ek/Conty/actions/workflows/utils.yml)
 
+This is a fork of conty for my personal use, you can downloadit as well, I will put changes below. Credits to Kron4ek.
+
 This is an easy to use compressed unprivileged Linux container packed into a single executable that works on most Linux distros. You can use it to run any applications, including games ([Vulkan](https://en.wikipedia.org/wiki/Vulkan) and [OpenGL](https://en.wikipedia.org/wiki/OpenGL)).
 
 ## Features
