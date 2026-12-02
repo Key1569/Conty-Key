@@ -37,26 +37,26 @@ PACKAGES=(
 	gtk3 lib32-gtk3 vulkan-icd-loader lib32-vulkan-icd-loader
 	sdl2-compat sdl3 vkd3d lib32-vkd3d libgphoto2
 	libnm lib32-libnm
-	cabextract wget gamemode lib32-gamemode mangohud lib32-mangohud
+	cabextract wget gamemode lib32-gamemode mangohud lib32-mangohud lib32-libxi
 	# development
 	base-devel git meson cmake
 	# gaming
 	lutris python-protobuf steam steamtinkerlaunch
-	minigalaxy prismlauncher bottles playonlinux obs-studio
+	minigalaxy playonlinux
 	retroarch retroarch-assets-ozone libretro-beetle-psx-hw
 	libretro-blastem libretro-bsnes libretro-dolphin duckstation-gpl
 	libretro-gambatte libretro-melonds libretro-mgba libretro-nestopia
 	libretro-parallel-n64 libretro-picodrive libretro-ppsspp
 	libretro-yabause pcsx2-git lsfg-vk-git protonplus umu-launcher
 	# extra
-	nano ttf-dejavu ttf-liberation firefox mpv geany pcmanfm
-	htop qbittorrent speedcrunch gpicview file-roller openbox lxterminal
+	nano ttf-dejavu ttf-liberation mpv geany pcmanfm
+	htop btop qbittorrent speedcrunch gpicview file-roller openbox lxterminal
 	yt-dlp minizip nautilus jre17-openjdk gnome-themes-extra
- 	ffmpegthumbnailer tmux libisoburn doublecmd-qt6
+ 	ffmpegthumbnailer tmux libisoburn doublecmd-qt6 libxi gparted fastfetch vlc
 )
 
 # If you want to install AUR packages, specify them in this variable
-AUR_PACKAGES=(faugus-launcher-git)
+AUR_PACKAGES=(faugus-launcher-git gtk2 lib32-gtk2)
 
 # ALHP is a repository containing packages from the official Arch Linux
 # repos recompiled with -O3, LTO and optimizations for modern CPUs for
@@ -135,7 +135,7 @@ SQUASHFS_COMPRESSOR_ARGUMENTS=(-b 1M -comp "${SQUASHFS_COMPRESSOR}" -Xcompressio
 #SQUASHFS_COMPRESSOR_ARGUMENTS=(-b 256K -comp "${SQUASHFS_COMPRESSOR}" -Xhc)
 
 # Set to any value to Use DwarFS instead of SquashFS
-USE_DWARFS=
+USE_DWARFS=true
 DWARFS_COMPRESSOR_ARGUMENTS=(
 	-l7 -C zstd:level=19 --metadata-compression null
 	-S 22 -B 1 --order nilsimsa
