@@ -12,7 +12,7 @@ PACKAGES=(
 	# core
 	xorg-xwayland qt6-wayland wayland lib32-wayland qt5-wayland xorg-server-xephyr gamescope
 	# video
-	mesa lib32-mesa vulkan-radeon lib32-vulkan-radeon mesa-vdpau lib32-mesa-vdpau
+	mesa lib32-mesa vulkan-radeon lib32-vulkan-radeon
 	vulkan-intel lib32-vulkan-intel vulkan-swrast lib32-vulkan-swrast
 	vulkan-icd-loader lib32-vulkan-icd-loader vulkan-mesa-layers
 	lib32-vulkan-mesa-layers libva-intel-driver lib32-libva-intel-driver
@@ -41,8 +41,8 @@ PACKAGES=(
 	# development
 	base-devel git
 	# gaming
-	python-protobuf pango cairo atk lib32-pango lib32-cairo lib32-atk
-	gdk_pixbuf glib2 lib32-gdk_pixbuf lib32-glib2 libxtst lib32-xtst
+	python-protobuf pango cairo lib32-pango lib32-cairo at-spi2-core
+	gdk_pixbuf2 glib2 lib32-gdk_pixbuf2 lib32-glib2 libxtst lib32-libxtst
 	retroarch retroarch-assets-ozone libretro-beetle-psx-hw
 	libretro-blastem libretro-bsnes libretro-dolphin duckstation-gpl
 	libretro-gambatte libretro-melonds libretro-mgba libretro-nestopia
