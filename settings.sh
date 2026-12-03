@@ -42,7 +42,7 @@ PACKAGES=(
 	base-devel git
 	# gaming
 	python-protobuf pango cairo lib32-pango lib32-cairo at-spi2-core
-	gdk_pixbuf2 glib2 lib32-gdk_pixbuf2 lib32-glib2 libxtst lib32-libxtst
+	glib2 lib32-glib2 libxtst lib32-libxtst
 	retroarch retroarch-assets-ozone libretro-beetle-psx-hw
 	libretro-blastem libretro-bsnes libretro-dolphin duckstation-gpl
 	libretro-gambatte libretro-melonds libretro-mgba libretro-nestopia
