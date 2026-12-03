@@ -12,8 +12,8 @@ PACKAGES=(
 	# core
 	xorg-xwayland qt6-wayland wayland lib32-wayland qt5-wayland xorg-server-xephyr gamescope
 	# video
-	mesa lib32-mesa vulkan-radeon lib32-vulkan-radeon
-	vulkan-intel lib32-vulkan-intel
+	mesa lib32-mesa vulkan-radeon lib32-vulkan-radeon mesa-vdpau lib32-mesa-vdpau
+	vulkan-intel lib32-vulkan-intel vulkan-swrast lib32-vulkan-swrast
 	vulkan-icd-loader lib32-vulkan-icd-loader vulkan-mesa-layers
 	lib32-vulkan-mesa-layers libva-intel-driver lib32-libva-intel-driver
 	intel-media-driver mesa-utils vulkan-tools libva-utils lib32-mesa-utils
@@ -39,20 +39,20 @@ PACKAGES=(
 	libnm lib32-libnm
 	cabextract wget gamemode lib32-gamemode mangohud lib32-mangohud lib32-libxi
 	# development
-	base-devel git meson cmake
+	base-devel git
 	# gaming
-	python-protobuf
-	minigalaxy playonlinux
+	python-protobuf pango cairo atk lib32-pango lib32-cairo lib32-atk
+	gdk_pixbuf glib2 lib32-gdk_pixbuf lib32-glib2 libxtst lib32-xtst
 	retroarch retroarch-assets-ozone libretro-beetle-psx-hw
 	libretro-blastem libretro-bsnes libretro-dolphin duckstation-gpl
 	libretro-gambatte libretro-melonds libretro-mgba libretro-nestopia
 	libretro-parallel-n64 libretro-picodrive libretro-ppsspp
 	libretro-yabause pcsx2-git lsfg-vk-git protonplus umu-launcher
 	# extra
-	nano ttf-dejavu ttf-liberation mpv geany pcmanfm
+	nano ttf-dejavu ttf-liberation mpv pcmanfm
 	btop qbittorrent speedcrunch gpicview file-roller openbox lxterminal
-	yt-dlp minizip nautilus jre17-openjdk gnome-themes-extra
- 	ffmpegthumbnailer tmux libisoburn doublecmd-qt6 libxi gparted fastfetch vlc xapp
+	yt-dlp minizip nautilus gnome-themes-extra
+ 	ffmpegthumbnailer tmux libisoburn doublecmd-qt6 libxi fastfetch vlc xapp
 )
 
 # If you want to install AUR packages, specify them in this variable
