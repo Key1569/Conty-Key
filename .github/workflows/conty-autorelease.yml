@@ -41,6 +41,7 @@ jobs:
          tag_name: continuous
          github_token: ${{ secrets.GITHUB_TOKEN }}
          delete_release: true
+         continue-on-error: true
 
       - uses: rickstaa/action-create-tag@v1
         id: "tag_create"
@@ -50,7 +51,7 @@ jobs:
       - uses: softprops/action-gh-release@v1
         with:
           files: ./conty.sh*
-          prerelease: true
+          prerelease: false
           draft: false
           tag_name: continuous
           name: Continuous build
