@@ -41,7 +41,7 @@ PACKAGES=(
 	# development
 	base-devel git meson cmake
 	# gaming
-	lutris python-protobuf steam steamtinkerlaunch
+	python-protobuf
 	minigalaxy playonlinux
 	retroarch retroarch-assets-ozone libretro-beetle-psx-hw
 	libretro-blastem libretro-bsnes libretro-dolphin duckstation-gpl
@@ -50,13 +50,13 @@ PACKAGES=(
 	libretro-yabause pcsx2-git lsfg-vk-git protonplus umu-launcher
 	# extra
 	nano ttf-dejavu ttf-liberation mpv geany pcmanfm
-	htop btop qbittorrent speedcrunch gpicview file-roller openbox lxterminal
+	btop qbittorrent speedcrunch gpicview file-roller openbox lxterminal
 	yt-dlp minizip nautilus jre17-openjdk gnome-themes-extra
- 	ffmpegthumbnailer tmux libisoburn doublecmd-qt6 libxi gparted fastfetch vlc
+ 	ffmpegthumbnailer tmux libisoburn doublecmd-qt6 libxi gparted fastfetch vlc xapp
 )
 
 # If you want to install AUR packages, specify them in this variable
-AUR_PACKAGES=(faugus-launcher-git gtk2 lib32-gtk2 onlyoffice-bin)
+AUR_PACKAGES=(gtk2 lib32-gtk2 onlyoffice-bin)
 
 # ALHP is a repository containing packages from the official Arch Linux
 # repos recompiled with -O3, LTO and optimizations for modern CPUs for
