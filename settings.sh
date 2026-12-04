@@ -56,7 +56,7 @@ PACKAGES=(
 )
 
 # If you want to install AUR packages, specify them in this variable
-AUR_PACKAGES=(gtk2 lib32-gtk2)
+AUR_PACKAGES=(gtk2 lib32-gtk2 onlyoffice-bin)
 
 # ALHP is a repository containing packages from the official Arch Linux
 # repos recompiled with -O3, LTO and optimizations for modern CPUs for
