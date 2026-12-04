@@ -23,10 +23,10 @@ PACKAGES=(
 	flex fluidsynth
 	libxrandr lib32-libxrandr xorg-xrandr libldap lib32-libldap
 	mpg123 libxcomposite lib32-libxcomposite
-	libxi lib32-libxi libxinerama lib32-libxinerama libxss lib32-libxss
-	libxslt openal gcc-libs lib32-gcc-libs
+	libxi lib32-libxi libxinerama lib32-libxinerama libxss lib32-libxss libxrender lib32-libxrender
+	libxslt openal gcc-libs lib32-gcc-libs libxext lib32-libxext libxfixes lib32-libxfixes
 	glibc lib32-glibc libx11 lib32-libx11 libxcursor lib32-libxcursor
-	libxau lib32-libxau
+	libxau lib32-libxau libxcb lib32-libxcb libxdcmp lib32-libxdcmp
 	krb5 lib32-krb5 libpulse lib32-libpulse alsa-plugins
 	lib32-alsa-plugins alsa-lib lib32-alsa-lib gnutls lib32-gnutls
 	giflib gst-libav gst-plugins-ugly
