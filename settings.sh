@@ -7,8 +7,8 @@
 PACKAGES=(
 	# audio
 	alsa-lib lib32-alsa-lib alsa-plugins lib32-alsa-plugins libpulse
-	lib32-libpulse alsa-tools alsa-utils pulseaudio lib32-pulseaudio pulseaudio-bluetooth lib32-pulseaudio-bluetooth
-	pulseaudio-alsa lib32-pulseaudio-alsa pulseaudio-jack lib32-pulseaudio-jack sndio lib32-sndio
+	lib32-libpulse alsa-tools alsa-utils pulseaudio pulseaudio-bluetooth
+	pulseaudio-alsa pulseaudio-jack sndio lib32-sndio
 	# core
 	xorg-xwayland qt6-wayland wayland lib32-wayland qt5-wayland xorg-server-xephyr gamescope
 	# video
@@ -27,18 +27,16 @@ PACKAGES=(
 	libxslt openal
 	krb5 lib32-krb5 libpulse lib32-libpulse alsa-plugins
 	lib32-alsa-plugins alsa-lib lib32-alsa-lib gnutls lib32-gnutls
-	giflib lib32-giflib gst-libav lib32-gst-libav gst-plugins-ugly
+	giflib gst-libav gst-plugins-ugly
 	gst-plugins-bad gst-plugins-bad-libs gst-plugin-va
 	gst-plugins-base-libs gst-plugins-base gst-plugins-good gstreamer
 	libpng lib32-libpng v4l-utils ocl-icd lib32-ocl-icd
-	sdl12-compact lib32-sdl12-compact
-	gstreamer
 	libpng lib32-libpng v4l-utils
 	libgpg-error lib32-libgpg-error libjpeg-turbo lib32-libjpeg-turbo
 	libgcrypt lib32-libgcrypt ncurses lib32-ncurses ocl-icd lib32-ocl-icd
 	libxcrypt-compat lib32-libxcrypt-compat libva lib32-libva sqlite lib32-sqlite
 	gtk3 lib32-gtk3 vulkan-icd-loader lib32-vulkan-icd-loader
-	sdl2-compat sdl3 vkd3d lib32-vkd3d libgphoto2
+	sdl2-compat lib32-sdl2-compact sdl3 vkd3d lib32-vkd3d libgphoto2
 	libnm lib32-libnm
 	cabextract wget gamemode lib32-gamemode mangohud lib32-mangohud lib32-libxi
 	# development
