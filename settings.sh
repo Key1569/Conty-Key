@@ -28,13 +28,12 @@ PACKAGES=(
 	krb5 lib32-krb5 libpulse lib32-libpulse alsa-plugins
 	lib32-alsa-plugins alsa-lib lib32-alsa-lib gnutls lib32-gnutls
 	giflib lib32-giflib gst-libav lib32-gst-libav gst-plugins-ugly
-	gst-plugins-bad gst-plugins-bad-libs gst-plugin-va lsp-plugins-gst
+	gst-plugins-bad gst-plugins-bad-libs gst-plugin-va
 	gst-plugins-base-libs gst-plugins-base gst-plugins-good gstreamer
 	libpng lib32-libpng v4l-utils ocl-icd lib32-ocl-icd
-	lib32-gst-plugins-ugly sl12-compact lib32-sl12-compact
-	lib32-gst-plugins-bad lib32-gst-plugins-bad-libs lib32-gst-plugin-va lib32-lsp-plugins-gst
-	lib32-gst-plugins-base-libs lib32-gst-plugins-base lib32-gst-plugins-good gstreamer
-	libpng lib32-libpng v4l-utils lib32-v41utils
+	sdl12-compact lib32-sdl12-compact
+	gstreamer
+	libpng lib32-libpng v4l-utils
 	libgpg-error lib32-libgpg-error libjpeg-turbo lib32-libjpeg-turbo
 	libgcrypt lib32-libgcrypt ncurses lib32-ncurses ocl-icd lib32-ocl-icd
 	libxcrypt-compat lib32-libxcrypt-compat libva lib32-libva sqlite lib32-sqlite
@@ -60,7 +59,7 @@ PACKAGES=(
 )
 
 # If you want to install AUR packages, specify them in this variable
-AUR_PACKAGES=(gtk2 lib32-gtk2 onlyoffice-bin lib32-gstreamer)
+AUR_PACKAGES=(gtk2 lib32-gtk2 onlyoffice-bin lib32-gstreamer lib32-giflib lib32-gst-libav lib32-gst-plugin-va-git lib32-gst-plugins-bad lib32-gst-plugins-bad-libs lib32-gst-plugins-base lib32-gst-plugins-base-libs lib32-gst-plugins-good lib32-gst-plugins-ugly lib32-apulse)
 
 # ALHP is a repository containing packages from the official Arch Linux
 # repos recompiled with -O3, LTO and optimizations for modern CPUs for
