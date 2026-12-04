@@ -7,8 +7,8 @@
 PACKAGES=(
 	# audio
 	alsa-lib lib32-alsa-lib alsa-plugins lib32-alsa-plugins libpulse
-	lib32-libpulse alsa-tools alsa-utils pipewire lib32-pipewire pipewire-pulse
-	pipewire-jack lib32-pipewire-jack sndio lib32-sndio
+	lib32-libpulse alsa-tools alsa-utils pulseaudio lib32-pulseaudio pulseaudio-bluetooth lib32-pulseaudio-bluetooth
+	pulseaudio-alsa lib32-pulseaudio-alsa pulseaudio-jack lib32-pulseaudio-jack sndio lib32-sndio
 	# core
 	xorg-xwayland qt6-wayland wayland lib32-wayland qt5-wayland xorg-server-xephyr gamescope
 	# video
@@ -27,10 +27,14 @@ PACKAGES=(
 	libxslt openal
 	krb5 lib32-krb5 libpulse lib32-libpulse alsa-plugins
 	lib32-alsa-plugins alsa-lib lib32-alsa-lib gnutls lib32-gnutls
-	giflib gst-libav gst-plugin-pipewire gst-plugins-ugly
+	giflib lib32-giflib gst-libav lib32-gst-libav gst-plugins-ugly
 	gst-plugins-bad gst-plugins-bad-libs gst-plugin-va lsp-plugins-gst
 	gst-plugins-base-libs gst-plugins-base gst-plugins-good gstreamer
-	libpng lib32-libpng v4l-utils
+	libpng lib32-libpng v4l-utils ocl-icd lib32-ocl-icd
+	lib32-gst-plugins-ugly sl12-compact lib32-sl12-compact
+	lib32-gst-plugins-bad lib32-gst-plugins-bad-libs lib32-gst-plugin-va lib32-lsp-plugins-gst
+	lib32-gst-plugins-base-libs lib32-gst-plugins-base lib32-gst-plugins-good gstreamer
+	libpng lib32-libpng v4l-utils lib32-v41utils
 	libgpg-error lib32-libgpg-error libjpeg-turbo lib32-libjpeg-turbo
 	libgcrypt lib32-libgcrypt ncurses lib32-ncurses ocl-icd lib32-ocl-icd
 	libxcrypt-compat lib32-libxcrypt-compat libva lib32-libva sqlite lib32-sqlite
@@ -56,7 +60,7 @@ PACKAGES=(
 )
 
 # If you want to install AUR packages, specify them in this variable
-AUR_PACKAGES=(gtk2 lib32-gtk2 onlyoffice-bin)
+AUR_PACKAGES=(gtk2 lib32-gtk2 onlyoffice-bin lib32-gstreamer)
 
 # ALHP is a repository containing packages from the official Arch Linux
 # repos recompiled with -O3, LTO and optimizations for modern CPUs for
