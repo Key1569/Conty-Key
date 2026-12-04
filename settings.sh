@@ -24,19 +24,21 @@ PACKAGES=(
 	libxrandr lib32-libxrandr xorg-xrandr libldap lib32-libldap
 	mpg123 libxcomposite lib32-libxcomposite
 	libxi lib32-libxi libxinerama lib32-libxinerama libxss lib32-libxss
-	libxslt openal
+	libxslt openal gcc-libs lib32-gcc-libs
+	glibc lib32-glibc libx11 lib32-libx11 libxcursor lib32-libxcursor
+	libxau lib32-libxau
 	krb5 lib32-krb5 libpulse lib32-libpulse alsa-plugins
 	lib32-alsa-plugins alsa-lib lib32-alsa-lib gnutls lib32-gnutls
 	giflib gst-libav gst-plugins-ugly
 	gst-plugins-bad gst-plugins-bad-libs gst-plugin-va
 	gst-plugins-base-libs gst-plugins-base gst-plugins-good gstreamer
 	libpng lib32-libpng v4l-utils ocl-icd lib32-ocl-icd
-	libpng lib32-libpng v4l-utils
+	libpng lib32-libpng
 	libgpg-error lib32-libgpg-error libjpeg-turbo lib32-libjpeg-turbo
 	libgcrypt lib32-libgcrypt ncurses lib32-ncurses ocl-icd lib32-ocl-icd
 	libxcrypt-compat lib32-libxcrypt-compat libva lib32-libva sqlite lib32-sqlite
 	gtk3 lib32-gtk3 vulkan-icd-loader lib32-vulkan-icd-loader
-	sdl2-compat lib32-sdl2-compact sdl3 vkd3d lib32-vkd3d libgphoto2
+	sdl2-compat sdl3 vkd3d lib32-vkd3d libgphoto2
 	libnm lib32-libnm
 	cabextract wget gamemode lib32-gamemode mangohud lib32-mangohud lib32-libxi
 	# development
@@ -51,13 +53,13 @@ PACKAGES=(
 	libretro-yabause pcsx2-git lsfg-vk-git protonplus umu-launcher
 	# extra
 	nano ttf-dejavu ttf-liberation mpv pcmanfm
-	btop qbittorrent speedcrunch gpicview file-roller openbox lxterminal
-	yt-dlp minizip nautilus gnome-themes-extra
+	btop speedcrunch gpicview file-roller openbox lxterminal
+	yt-dlp minizip gnome-themes-extra
  	ffmpegthumbnailer tmux libisoburn doublecmd-qt6 libxi fastfetch vlc xapp
 )
 
 # If you want to install AUR packages, specify them in this variable
-AUR_PACKAGES=(gtk2 lib32-gtk2 onlyoffice-bin lib32-gstreamer lib32-giflib lib32-gst-libav lib32-gst-plugin-va-git lib32-gst-plugins-bad lib32-gst-plugins-bad-libs lib32-gst-plugins-base lib32-gst-plugins-base-libs lib32-gst-plugins-good lib32-gst-plugins-ugly lib32-apulse)
+AUR_PACKAGES=(libxml2-legacy gtk2 lib32-gtk2 gnome-themes-extra-gtk2 onlyoffice-bin lib32-gstreamer lib32-giflib lib32-gst-libav lib32-gst-plugin-va-git lib32-gst-plugins-bad lib32-gst-plugins-bad-libs lib32-gst-plugins-base lib32-gst-plugins-base-libs lib32-gst-plugins-good lib32-gst-plugins-ugly lib32-apulse)
 
 # ALHP is a repository containing packages from the official Arch Linux
 # repos recompiled with -O3, LTO and optimizations for modern CPUs for
