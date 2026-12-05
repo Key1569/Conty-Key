@@ -18,7 +18,6 @@ PACKAGES=(
 	lib32-vulkan-mesa-layers libva-intel-driver lib32-libva-intel-driver
 	intel-media-driver mesa-utils vulkan-tools libva-utils lib32-mesa-utils
 	# wine
-	winetricks-git
 	freetype2 lib32-freetype2 libxft lib32-libxft
 	flex fluidsynth
 	libxrandr lib32-libxrandr xorg-xrandr libldap lib32-libldap
