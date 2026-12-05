@@ -145,21 +145,6 @@ if [ ! -f sha256sums.txt ] || [ ! -f archlinux-bootstrap-x86_64.tar.zst ]; then
 	fi
 fi
 
-# --- Inicio de la personalización para winetricks ---
-# Se ejecuta dentro del chroot recién creado
-run_in_chroot () {
-  set -e
-  echo ">>> Descargando winetricks..."
-  # Usamos curl o wget. curl suele estar presente tras el bootstrap.
-  curl -L -o /usr/bin/winetricks https://raw.githubusercontent.com/Winetricks/winetricks/master/src/winetricks
-  
-  echo ">>> Dando permisos de ejecución..."
-  chmod +x /usr/bin/winetricks
-  
-  echo ">>> Verificando la instalación..."
-  /usr/bin/winetricks --version
-}
-
 # Unmount first just in case
 unmount_chroot
 
