@@ -307,6 +307,20 @@ chmod 755 "${bootstrap}"/root
 rm -f "${bootstrap}"/etc/fonts/conf.d/10-hinting-slight.conf
 ln -s /usr/share/fontconfig/conf.avail/10-hinting-full.conf "${bootstrap}"/etc/fonts/conf.d
 
+# --- Inicio: Instalación de winetricks (sin dependencia de wine) ---
+echo "Downloading winetricks from upstream..."
+curl -L --retry 3 -f -o "${bootstrap}"/usr/bin/winetricks \
+    https://raw.githubusercontent.com/Winetricks/winetricks/master/src/winetricks
+chmod +x "${bootstrap}"/usr/bin/winetricks
+
+# Verificación opcional: que el script sea válido y tenga tamaño razonable
+if [ ! -s "${bootstrap}"/usr/bin/winetricks ] || ! head -1 "${bootstrap}"/usr/bin/winetricks | grep -q '^#!/'; then
+    echo "ERROR: winetricks download failed or file is corrupt"
+    exit 1
+fi
+echo "winetricks installed at /usr/bin/winetricks"
+# --- Fin: Instalación de winetricks ---
+
 clear
 echo "Done"
 
