@@ -60,7 +60,7 @@ PACKAGES=(
 
 # If you want to install AUR packages, specify them in this variable
 AUR_PACKAGES=(
-    gtk2-ng-git lib32-gtk2 onlyoffice-bin lib32-giflib lib32-apulse
+    gtk2 lib32-gtk2 onlyoffice-bin lib32-giflib lib32-apulse
 )
 
 # ALHP is a repository containing packages from the official Arch Linux
