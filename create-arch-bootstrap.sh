@@ -108,21 +108,6 @@ generate_mirrorlist () {
 	printf '%s\n' "$MIRRORLIST" > mirrorlist
 }
 
-# --- Inicio de la personalización para winetricks ---
-# Se ejecuta dentro del chroot recién creado
-run_in_chroot () {
-  set -e
-  echo ">>> Descargando winetricks..."
-  # Usamos curl o wget. curl suele estar presente tras el bootstrap.
-  curl -L -o /usr/bin/winetricks https://raw.githubusercontent.com/Winetricks/winetricks/master/src/winetricks
-  
-  echo ">>> Dando permisos de ejecución..."
-  chmod +x /usr/bin/winetricks
-  
-  echo ">>> Verificando la instalación..."
-  /usr/bin/winetricks --version
-}
-
 unset proxy
 if [ -n "${DOWNLOAD_PROXY}" ]; then
 	proxy=(-x "${DOWNLOAD_PROXY}")
@@ -159,6 +144,21 @@ if [ ! -f sha256sums.txt ] || [ ! -f archlinux-bootstrap-x86_64.tar.zst ]; then
 		exit 1
 	fi
 fi
+
+# --- Inicio de la personalización para winetricks ---
+# Se ejecuta dentro del chroot recién creado
+run_in_chroot () {
+  set -e
+  echo ">>> Descargando winetricks..."
+  # Usamos curl o wget. curl suele estar presente tras el bootstrap.
+  curl -L -o /usr/bin/winetricks https://raw.githubusercontent.com/Winetricks/winetricks/master/src/winetricks
+  
+  echo ">>> Dando permisos de ejecución..."
+  chmod +x /usr/bin/winetricks
+  
+  echo ">>> Verificando la instalación..."
+  /usr/bin/winetricks --version
+}
 
 # Unmount first just in case
 unmount_chroot
