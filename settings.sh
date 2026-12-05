@@ -53,7 +53,7 @@ PACKAGES=(
 	# extra
 	nano ttf-dejavu ttf-liberation mpv pcmanfm
 	btop speedcrunch gpicview file-roller openbox lxterminal
-	yt-dlp minizip gnome-themes-extra
+	yt-dlp minizip gnome-themes-extra zenity
  	ffmpegthumbnailer tmux libisoburn doublecmd-qt6 libxi fastfetch vlc xapp
 )
 
