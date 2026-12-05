@@ -7,8 +7,8 @@
 PACKAGES=(
 	# audio
 	alsa-lib lib32-alsa-lib alsa-plugins lib32-alsa-plugins libpulse
-	lib32-libpulse alsa-tools alsa-utils pulseaudio pulseaudio-bluetooth
-	pulseaudio-alsa pulseaudio-jack sndio lib32-sndio
+	lib32-libpulse alsa-tools alsa-utils pipewire lib32-pipewire pipewire-pulse
+	pipewire-jack lib32-pipewire-jack sndio lib32-sndio
 	# core
 	xorg-xwayland qt6-wayland wayland lib32-wayland qt5-wayland xorg-server-xephyr gamescope
 	# video
@@ -39,7 +39,7 @@ PACKAGES=(
 	libxcrypt-compat lib32-libxcrypt-compat libva lib32-libva sqlite lib32-sqlite
 	gtk3 lib32-gtk3 vulkan-icd-loader lib32-vulkan-icd-loader
 	sdl2-compat sdl3 vkd3d lib32-vkd3d libgphoto2
-	libnm lib32-libnm
+	libnm lib32-libnm libcanberra
 	cabextract wget gamemode lib32-gamemode mangohud lib32-mangohud lib32-libxi
 	# development
 	base-devel git
@@ -60,7 +60,7 @@ PACKAGES=(
 
 # If you want to install AUR packages, specify them in this variable
 AUR_PACKAGES=(
-    gtk2 lib32-gtk2 onlyoffice-bin lib32-giflib lib32-apulse
+    gtk2-ng-git lib32-gtk2 onlyoffice-bin lib32-giflib lib32-libcanberra
 )
 
 # ALHP is a repository containing packages from the official Arch Linux
