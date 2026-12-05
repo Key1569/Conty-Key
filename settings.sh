@@ -18,7 +18,7 @@ PACKAGES=(
 	lib32-vulkan-mesa-layers libva-intel-driver lib32-libva-intel-driver
 	intel-media-driver mesa-utils vulkan-tools libva-utils lib32-mesa-utils
 	# wine
-	wine-staging winetricks-git wineasio
+	winetricks-git
 	freetype2 lib32-freetype2 libxft lib32-libxft
 	flex fluidsynth
 	libxrandr lib32-libxrandr xorg-xrandr libldap lib32-libldap
@@ -61,6 +61,7 @@ PACKAGES=(
 # If you want to install AUR packages, specify them in this variable
 AUR_PACKAGES=(
     gtk2-ng-git lib32-gtk2 onlyoffice-bin lib32-giflib lib32-libcanberra
+    wine-tkg-staging-wow64-bin faugus-launcher-git
 )
 
 # ALHP is a repository containing packages from the official Arch Linux
