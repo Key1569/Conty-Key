@@ -18,7 +18,6 @@ PACKAGES=(
 	lib32-vulkan-mesa-layers libva-intel-driver lib32-libva-intel-driver
 	intel-media-driver mesa-utils vulkan-tools libva-utils lib32-mesa-utils
 	# wine
-	winetricks-git
 	freetype2 lib32-freetype2 libxft lib32-libxft
 	flex fluidsynth ibus lib32-fontconfig
 	libxrandr lib32-libxrandr xorg-xrandr libldap lib32-libldap
@@ -63,7 +62,7 @@ AUR_PACKAGES=(
     gtk2-ng-git lib32-gtk2 onlyoffice-bin lib32-giflib lib32-libcanberra
     wine-tkg-staging-wow64-bin faugus-launcher-git lib32-sdl2-compat
     lib32-gst-plugins-bad lib32-gst-plugins-ugly lib32-gst-libav
-    lib32-sdl2 lib32-libevdev lib32-gst-plugins-base lib32-gst-plugins-good
+    lib32-libevdev lib32-gst-plugins-base lib32-gst-plugins-good
 )
 
 # ALHP is a repository containing packages from the official Arch Linux
