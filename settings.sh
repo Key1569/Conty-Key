@@ -37,7 +37,7 @@ PACKAGES=(
 	libgcrypt lib32-libgcrypt ncurses lib32-ncurses ocl-icd lib32-ocl-icd
 	libxcrypt-compat lib32-libxcrypt-compat libva lib32-libva sqlite lib32-sqlite
 	gtk3 lib32-gtk3 vulkan-icd-loader lib32-vulkan-icd-loader
-	sdl2-compat sdl3 lib32-sdl3 vkd3d lib32-vkd3d libgphoto2
+	sdl3 lib32-sdl3 vkd3d lib32-vkd3d libgphoto2
 	libnm lib32-libnm libcanberra
 	cabextract wget gamemode lib32-gamemode mangohud lib32-mangohud lib32-libxi
 	# development
@@ -60,8 +60,7 @@ PACKAGES=(
 # If you want to install AUR packages, specify them in this variable
 AUR_PACKAGES=(
     gtk2-ng-git lib32-gtk2 onlyoffice-bin lib32-giflib lib32-libcanberra
-    wine-tkg-staging-wow64-bin faugus-launcher-git lib32-sdl2-compat
-    lib32-libevdev
+    wine-tkg-staging-wow64-bin faugus-launcher-git lib32-libevdev
 )
 
 # ALHP is a repository containing packages from the official Arch Linux
