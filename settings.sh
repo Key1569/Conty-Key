@@ -29,7 +29,7 @@ PACKAGES=(
 	libxau lib32-libxau libxcb lib32-libxcb libxdmcp lib32-libxdmcp
 	krb5 lib32-krb5 libpulse lib32-libpulse alsa-plugins lib32-libxml2
 	lib32-alsa-plugins alsa-lib lib32-alsa-lib gnutls lib32-gnutls
-	giflib gst-libav gst-plugins-ugly lib32-sdl2 lib32-libevdev lib32-libxdamage
+	giflib gst-libav gst-plugins-ugly lib32-libxdamage
 	gst-plugins-bad gst-plugins-bad-libs gst-plugin-va lib32-libxxf86vm
 	gst-plugins-base-libs gst-plugins-base gst-plugins-good gstreamer
 	libpng lib32-libpng v4l-utils ocl-icd lib32-ocl-icd lib32-libxkbcommon
