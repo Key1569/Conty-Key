@@ -22,7 +22,7 @@ PACKAGES=(
 	freetype2 lib32-freetype2 libxft lib32-libxft
 	flex fluidsynth ibus lib32-fontconfig
 	libxrandr lib32-libxrandr xorg-xrandr libldap lib32-libldap
-	mpg123 libxcomposite lib32-libxcomposite lib32-xkbcommon-x11
+	mpg123 libxcomposite lib32-libxcomposite lib32-libxkbcommon-x11
 	libxi lib32-libxi libxinerama lib32-libxinerama libxss lib32-libxss libxrender lib32-libxrender
 	libxslt openal gcc-libs lib32-gcc-libs libxext lib32-libxext libxfixes lib32-libxfixes
 	glibc lib32-glibc libx11 lib32-libx11 libxcursor lib32-libxcursor
@@ -33,12 +33,12 @@ PACKAGES=(
 	gst-plugins-bad gst-plugins-bad-libs gst-plugin-va lib32-libxxf86vm
 	gst-plugins-base-libs gst-plugins-base gst-plugins-good gstreamer
 	libpng lib32-libpng v4l-utils ocl-icd lib32-ocl-icd lib32-libxkbcommon
-	libpng lib32-libpng lib32-gst-plugins-base lib32-gst-plugins-good
+	libpng lib32-libpng
 	libgpg-error lib32-libgpg-error libjpeg-turbo lib32-libjpeg-turbo
 	libgcrypt lib32-libgcrypt ncurses lib32-ncurses ocl-icd lib32-ocl-icd
 	libxcrypt-compat lib32-libxcrypt-compat libva lib32-libva sqlite lib32-sqlite
 	gtk3 lib32-gtk3 vulkan-icd-loader lib32-vulkan-icd-loader
-	sdl2-compat lib32-sdl2-compat sdl3 lib32-sdl3 vkd3d lib32-vkd3d libgphoto2
+	sdl2-compat sdl3 lib32-sdl3 vkd3d lib32-vkd3d libgphoto2
 	libnm lib32-libnm libcanberra
 	cabextract wget gamemode lib32-gamemode mangohud lib32-mangohud lib32-libxi
 	# development
@@ -61,8 +61,9 @@ PACKAGES=(
 # If you want to install AUR packages, specify them in this variable
 AUR_PACKAGES=(
     gtk2-ng-git lib32-gtk2 onlyoffice-bin lib32-giflib lib32-libcanberra
-    wine-tkg-staging-wow64-bin faugus-launcher-git
+    wine-tkg-staging-wow64-bin faugus-launcher-git lib32-sdl2-compat
     lib32-gst-plugins-bad lib32-gst-plugins-ugly lib32-gst-libav
+    lib32-sdl2 lib32-libevdev lib32-gst-plugins-base lib32-gst-plugins-good
 )
 
 # ALHP is a repository containing packages from the official Arch Linux
