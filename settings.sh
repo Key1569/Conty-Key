@@ -19,7 +19,7 @@ PACKAGES=(
 	intel-media-driver mesa-utils vulkan-tools libva-utils lib32-mesa-utils
 	# wine
 	freetype2 lib32-freetype2 libxft lib32-libxft
-	flex fluidsynth
+	flex fluidsynth ibus
 	libxrandr lib32-libxrandr xorg-xrandr libldap lib32-libldap
 	mpg123 libxcomposite lib32-libxcomposite
 	libxi lib32-libxi libxinerama lib32-libxinerama libxss lib32-libxss libxrender lib32-libxrender
