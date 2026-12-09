@@ -321,6 +321,52 @@ fi
 echo "winetricks installed at /usr/bin/winetricks"
 # --- Fin: Instalación de winetricks ---
 
+# --- Inicio: Instalación de Heronite (siempre la última versión) ---
+echo "Fetching latest Heronite release info from GitHub API..."
+
+# 1. Obtener el tag de la última release (ej. "v1.8.0")
+HERONITE_TAG=$(curl -sL --retry 3 https://api.github.com/repos/RafaelGoulartB/Heronite/releases/latest \
+    | jq -r '.tag_name')
+
+# 2. Validar que obtuvimos un tag válido
+if [ -z "$HERONITE_TAG" ] || [ "$HERONITE_TAG" = "null" ]; then
+    echo "ERROR: Could not determine the latest Heronite version from GitHub."
+    exit 1
+fi
+
+# 3. Extraer el número de versión sin la 'v' inicial (ej. "1.8.0")
+HERONITE_VERSION="${HERONITE_TAG#v}"
+
+# 4. Construir la URL del paquete para Arch
+HERONITE_PKG="heronite-${HERONITE_VERSION}-1-x86_64.pkg.tar.zst"
+HERONITE_URL="https://github.com/RafaelGoulartB/Heronite/releases/download/${HERONITE_TAG}/${HERONITE_PKG}"
+HERONITE_TMP="${bootstrap}/tmp/${HERONITE_PKG}"
+
+echo "Latest version detected: ${HERONITE_VERSION}"
+echo "Downloading Heronite ${HERONITE_VERSION} from GitHub releases..."
+
+# 5. Descargar el paquete
+curl -L --retry 3 -f -o "${HERONITE_TMP}" "${HERONITE_URL}"
+
+# Verificación: que el archivo exista, no esté vacío y sea un paquete zstd válido
+if [ ! -s "${HERONITE_TMP}" ] || ! file "${HERONITE_TMP}" | grep -q 'Zstandard'; then
+    echo "ERROR: Heronite download failed or file is corrupt"
+    exit 1
+fi
+
+# 6. Instalar el paquete en el bootstrap usando pacman
+echo "Installing Heronite package..."
+pacman -U --noconfirm --root "${bootstrap}" \
+    --dbpath "${bootstrap}/var/lib/pacman" \
+    --cachedir "${bootstrap}/var/cache/pacman/pkg" \
+    "${HERONITE_TMP}"
+
+# Limpiar el paquete temporal
+rm -f "${HERONITE_TMP}"
+
+echo "Heronite ${HERONITE_VERSION} installed successfully (binary: /usr/bin/heronite-rs)"
+# --- Fin: Instalación de Heronite ---
+
 clear
 echo "Done"
 
