@@ -334,7 +334,7 @@ if [ -z "$HERONITE_TAG" ] || [ "$HERONITE_TAG" = "null" ]; then
     exit 1
 fi
 
-# 3. Extraer el número de versión sin la 'v' inicial (ej. "1.8.0")
+# 3. Extraer el número de versión
 HERONITE_VERSION="${HERONITE_TAG#v}"
 
 # 4. Construir la URL del paquete para Arch
