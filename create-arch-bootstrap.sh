@@ -347,6 +347,11 @@ if [ ! -s "${HERONITE_TMP}" ] || ! file "${HERONITE_TMP}" | grep -q 'Zstandard';
     exit 1
 fi
 
+# --- BEGIN: Make bootstrap a mountpoint so pacman can determine root ---
+echo "Making ${bootstrap} a mountpoint for pacman..."
+mount --bind "${bootstrap}" "${bootstrap}"
+# --- END: Make bootstrap a mountpoint ---
+
 # --- BEGIN: Mount virtual filesystems for pacman ---
 echo "Mounting virtual filesystems for chroot..."
 mount -t proc /proc "${bootstrap}/proc"
@@ -364,10 +369,11 @@ chroot "${bootstrap}" pacman -U --noconfirm "/tmp/${HERONITE_PKG}"
 
 # --- BEGIN: Cleanup mounts ---
 echo "Unmounting virtual filesystems..."
-umount -R "${bootstrap}/run" || true
-umount -R "${bootstrap}/dev" || true
-umount -R "${bootstrap}/sys" || true
+umount -R "${bootstrap}/run"  || true
+umount -R "${bootstrap}/dev"  || true
+umount -R "${bootstrap}/sys"  || true
 umount -R "${bootstrap}/proc" || true
+umount    "${bootstrap}"      || true   # <-- Desmonta el bind mount raíz
 # --- END: Cleanup mounts ---
 
 rm -f "${HERONITE_TMP}"
