@@ -347,9 +347,28 @@ if [ ! -s "${HERONITE_TMP}" ] || ! file "${HERONITE_TMP}" | grep -q 'Zstandard';
     exit 1
 fi
 
-# Install via chroot: use the bootstrap's own pacman
+# --- BEGIN: Mount virtual filesystems for pacman ---
+echo "Mounting virtual filesystems for chroot..."
+mount -t proc /proc "${bootstrap}/proc"
+mount --rbind /sys "${bootstrap}/sys"
+mount --rbind /dev "${bootstrap}/dev"
+mount --rbind /run "${bootstrap}/run"
+# Ensure /etc/mtab exists (symlink to /proc/self/mounts is standard)
+if [ ! -e "${bootstrap}/etc/mtab" ]; then
+    ln -sf /proc/self/mounts "${bootstrap}/etc/mtab"
+fi
+# --- END: Mount virtual filesystems ---
+
 echo "Installing Heronite package into the bootstrap..."
 chroot "${bootstrap}" pacman -U --noconfirm "/tmp/${HERONITE_PKG}"
+
+# --- BEGIN: Cleanup mounts ---
+echo "Unmounting virtual filesystems..."
+umount -R "${bootstrap}/run" || true
+umount -R "${bootstrap}/dev" || true
+umount -R "${bootstrap}/sys" || true
+umount -R "${bootstrap}/proc" || true
+# --- END: Cleanup mounts ---
 
 rm -f "${HERONITE_TMP}"
 
