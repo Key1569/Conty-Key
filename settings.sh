@@ -19,7 +19,7 @@ PACKAGES=(
 	intel-media-driver mesa-utils vulkan-tools libva-utils lib32-mesa-utils
 	# wine
 	freetype2 lib32-freetype2 libxft lib32-libxft
-	flex fluidsynth ibus lib32-fontconfig
+	flex fluidsynth ibus lib32-fontconfig libgl lib32-libgl glu lib32-glu
 	libxrandr lib32-libxrandr xorg-xrandr libldap lib32-libldap
 	mpg123 libxcomposite lib32-libxcomposite lib32-libxkbcommon-x11
 	libxi lib32-libxi libxinerama lib32-libxinerama libxss lib32-libxss libxrender lib32-libxrender
@@ -37,7 +37,7 @@ PACKAGES=(
 	libgcrypt lib32-libgcrypt ncurses lib32-ncurses ocl-icd lib32-ocl-icd
 	libxcrypt-compat lib32-libxcrypt-compat libva lib32-libva sqlite lib32-sqlite
 	gtk3 lib32-gtk3 vulkan-icd-loader lib32-vulkan-icd-loader
-	sdl3 lib32-sdl3 vkd3d lib32-vkd3d libgphoto2
+	sdl2-compat sdl3 lib32-sdl3 vkd3d lib32-vkd3d libgphoto2
 	libnm lib32-libnm libcanberra
 	cabextract wget gamemode lib32-gamemode mangohud lib32-mangohud lib32-libxi
 	# development
@@ -53,14 +53,15 @@ PACKAGES=(
 	# extra
 	nano ttf-dejavu ttf-liberation mpv pcmanfm
 	btop speedcrunch gpicview file-roller openbox lxterminal
-	yt-dlp minizip gnome-themes-extra
- 	ffmpegthumbnailer tmux libisoburn doublecmd-qt6 libxi fastfetch vlc xapp
+	yt-dlp minizip gnome-themes-extra adwaita-icon-theme adw-gtk-theme
+	ffmpegthumbnailer tmux libisoburn doublecmd-qt6 libxi fastfetch vlc xapp
 )
 
 # If you want to install AUR packages, specify them in this variable
 AUR_PACKAGES=(
     gtk2-ng-git lib32-gtk2 onlyoffice-bin lib32-giflib lib32-libcanberra
-    wine-tkg-staging-wow64-bin faugus-launcher-git lib32-libevdev
+    wine-tkg-staging-wow64-bin faugus-launcher-git lib32-sdl2-compat
+    lib32-libevdev
 )
 
 # ALHP is a repository containing packages from the official Arch Linux
@@ -105,6 +106,7 @@ LOCALES=(
 	'cs_CZ.UTF-8 UTF-8'
 	'bn_IN UTF-8'
 	'hi_IN UTF-8'
+	'es_CU'
 )
 
 # Content of pacman mirrorrlist file before reflector is installed and used to fetch new one
