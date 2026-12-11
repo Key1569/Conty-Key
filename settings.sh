@@ -61,7 +61,7 @@ PACKAGES=(
 AUR_PACKAGES=(
     gtk2-ng-git lib32-gtk2 onlyoffice-bin lib32-giflib lib32-libcanberra
     wine-tkg-staging-wow64-bin faugus-launcher-git lib32-sdl2-compat
-    lib32-libevdev
+    lib32-libevdev proton-cachyos-slr
 )
 
 # ALHP is a repository containing packages from the official Arch Linux
