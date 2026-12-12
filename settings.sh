@@ -46,15 +46,15 @@ PACKAGES=(
 	python-protobuf pango cairo lib32-pango lib32-cairo at-spi2-core
 	glib2 lib32-glib2 libxtst lib32-libxtst
 	retroarch retroarch-assets-ozone libretro-beetle-psx-hw
-	libretro-blastem libretro-bsnes libretro-dolphin duckstation-gpl
+	libretro-blastem libretro-bsnes libretro-dolphin
 	libretro-gambatte libretro-melonds libretro-mgba libretro-nestopia
 	libretro-parallel-n64 libretro-picodrive libretro-ppsspp
-	libretro-yabause pcsx2-git lsfg-vk-git protonplus umu-launcher
+	libretro-yabause lsfg-vk-git protonplus umu-launcher
 	# extra
-	nano ttf-dejavu ttf-liberation mpv pcmanfm
-	btop speedcrunch gpicview file-roller openbox lxterminal
+	nano ttf-dejavu ttf-liberation mpv pcmanfm lutris
+	btop speedcrunch gpicview openbox
 	yt-dlp minizip gnome-themes-extra adwaita-icon-theme adw-gtk-theme
-	ffmpegthumbnailer tmux libisoburn doublecmd-qt6 libxi fastfetch vlc xapp
+	ffmpegthumbnailer tmux libisoburn libxi fastfetch vlc xapp
 )
 
 # If you want to install AUR packages, specify them in this variable
@@ -106,7 +106,6 @@ LOCALES=(
 	'cs_CZ.UTF-8 UTF-8'
 	'bn_IN UTF-8'
 	'hi_IN UTF-8'
-	'es_CU'
 )
 
 # Content of pacman mirrorrlist file before reflector is installed and used to fetch new one
