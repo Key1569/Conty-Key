@@ -53,15 +53,15 @@ PACKAGES=(
 	# extra
 	nano ttf-dejavu ttf-liberation mpv pcmanfm lutris
 	btop speedcrunch gpicview openbox vlc vlc-plugins-all gst-plugin-pipewire
-	yt-dlp minizip gnome-themes-extra adwaita-icon-theme adw-gtk-theme
+	yt-dlp minizip gnome-themes-extra
 	ffmpegthumbnailer tmux libisoburn libxi fastfetch xapp
 )
 
 # If you want to install AUR packages, specify them in this variable
 AUR_PACKAGES=(
     gtk2-ng-git lib32-gtk2 onlyoffice-bin lib32-giflib lib32-libcanberra
-    wine-tkg-staging-wow64-bin faugus-launcher-git lib32-sdl2-compat
-    lib32-libevdev proton-cachyos-slr
+    wine-tkg-staging-wow64-bin lib32-sdl2-compat
+    lib32-libevdev lib32-ffmpeg
 )
 
 # ALHP is a repository containing packages from the official Arch Linux
