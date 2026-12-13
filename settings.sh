@@ -28,17 +28,17 @@ PACKAGES=(
 	libxau lib32-libxau libxcb lib32-libxcb libxdmcp lib32-libxdmcp
 	krb5 lib32-krb5 libpulse lib32-libpulse alsa-plugins lib32-libxml2
 	lib32-alsa-plugins alsa-lib lib32-alsa-lib gnutls lib32-gnutls
-	giflib gst-libav gst-plugins-ugly lib32-libxdamage
+	giflib gst-libav gst-plugins-ugly lib32-libxdamage onevpl-intel-gpu
 	gst-plugins-bad gst-plugins-bad-libs gst-plugin-va lib32-libxxf86vm
 	gst-plugins-base-libs gst-plugins-base gst-plugins-good gstreamer
 	libpng lib32-libpng v4l-utils ocl-icd lib32-ocl-icd lib32-libxkbcommon
-	libpng lib32-libpng
+	libpng lib32-libpng avisynthplus frei0r-plugins intel-media-sdk ladspa
 	libgpg-error lib32-libgpg-error libjpeg-turbo lib32-libjpeg-turbo
 	libgcrypt lib32-libgcrypt ncurses lib32-ncurses ocl-icd lib32-ocl-icd
 	libxcrypt-compat lib32-libxcrypt-compat libva lib32-libva sqlite lib32-sqlite
-	gtk3 lib32-gtk3 vulkan-icd-loader lib32-vulkan-icd-loader
-	sdl2-compat sdl3 lib32-sdl3 vkd3d lib32-vkd3d libgphoto2
-	libnm lib32-libnm libcanberra
+	gtk3 lib32-gtk3 vulkan-icd-loader lib32-vulkan-icd-loader lib32-libdecor
+	sdl2-compat sdl3 lib32-sdl3 vkd3d lib32-vkd3d libgphoto2 gst-plugin-opencv
+	libnm lib32-libnm libcanberra gst-plugin-gtk gst-plugin-hip gst-plugin-msdk
 	cabextract wget gamemode lib32-gamemode mangohud lib32-mangohud lib32-libxi
 	# development
 	base-devel git
