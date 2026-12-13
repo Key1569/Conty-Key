@@ -52,9 +52,9 @@ PACKAGES=(
 	libretro-yabause lsfg-vk-git protonplus umu-launcher
 	# extra
 	nano ttf-dejavu ttf-liberation mpv pcmanfm lutris
-	btop speedcrunch gpicview openbox
+	btop speedcrunch gpicview openbox vlc vlc-plugins-all gst-plugin-pipewire
 	yt-dlp minizip gnome-themes-extra adwaita-icon-theme adw-gtk-theme
-	ffmpegthumbnailer tmux libisoburn libxi fastfetch vlc xapp
+	ffmpegthumbnailer tmux libisoburn libxi fastfetch xapp
 )
 
 # If you want to install AUR packages, specify them in this variable
