@@ -144,7 +144,7 @@ SQUASHFS_COMPRESSOR_ARGUMENTS=(-b 1M -comp "${SQUASHFS_COMPRESSOR}" -Xcompressio
 USE_DWARFS=true
 DWARFS_COMPRESSOR_ARGUMENTS=(
 	-l7 -C zstd:level=19 --metadata-compression null
-	-S 22 -B 1 --order nilsimsa
+	-S 19 -B 1 --order=path
 	-W 12 -w 4 --no-history-timestamps --no-create-timestamp
 )
 
