@@ -37,8 +37,8 @@ PACKAGES=(
 	libgcrypt lib32-libgcrypt ncurses lib32-ncurses ocl-icd lib32-ocl-icd
 	libxcrypt-compat lib32-libxcrypt-compat libva lib32-libva sqlite lib32-sqlite
 	gtk3 lib32-gtk3 vulkan-icd-loader lib32-vulkan-icd-loader lib32-libdecor
-	# Wine's winebus uses SDL2 for gamepad mapping; use native SDL2, not SDL2-compat
-	sdl2 sdl3 lib32-sdl3 vkd3d lib32-vkd3d libgphoto2 gst-plugin-opencv
+	# Keep SDL3 for SDL3 apps; SDL2 comes from the AUR below.
+	sdl3 lib32-sdl3 vkd3d lib32-vkd3d libgphoto2 gst-plugin-opencv
 	libnm lib32-libnm libcanberra gst-plugin-gtk gst-plugin-hip gst-plugin-msdk
 	cabextract wget gamemode lib32-gamemode mangohud lib32-mangohud lib32-libxi
 	# development
@@ -61,7 +61,7 @@ PACKAGES=(
 # If you want to install AUR packages, specify them in this variable
 AUR_PACKAGES=(
     gtk2-ng-git lib32-gtk2 onlyoffice-bin lib32-giflib lib32-libcanberra
-    wine-tkg-staging-wow64-bin lib32-sdl2
+    wine-tkg-staging-wow64-bin sdl2 lib32-sdl2
     lib32-libevdev lib32-ffmpeg
 )
 
