@@ -255,11 +255,11 @@ if ! run_in_chroot bash -c install_packages; then
 	exit 1
 fi
 
-if [ "${#AUR_PACKAGES[@]}" -ne 0 ]; then
-	run_in_chroot pacman --noconfirm --needed -S base-devel paru
-	run_in_chroot useradd -m -G wheel aur
-	echo "%wheel ALL=(ALL:ALL) NOPASSWD: ALL" >> "${bootstrap}"/etc/sudoers
+run_in_chroot pacman --noconfirm --needed -S base-devel paru
+run_in_chroot useradd -m -G wheel aur
+echo "%wheel ALL=(ALL:ALL) NOPASSWD: ALL" >> "${bootstrap}"/etc/sudoers
 
+if [ "${#AUR_PACKAGES[@]}" -ne 0 ]; then
 	for p in "${AUR_PACKAGES[@]}"; do
 		aur_pkgs="${aur_pkgs} aur/${p}"
 	done
@@ -267,9 +267,54 @@ if [ "${#AUR_PACKAGES[@]}" -ne 0 ]; then
 
 	export -f install_aur_packages
 	CHROOT_AUR=1 HOME=/home/aur run_in_chroot bash -c install_aur_packages
-	mv "${bootstrap}"/home/aur/bad_aur_pkglist.txt "${bootstrap}"/opt
-	rm -rf "${bootstrap}"/home/aur
+	if [ -f "${bootstrap}"/home/aur/bad_aur_pkglist.txt ]; then
+		mv "${bootstrap}"/home/aur/bad_aur_pkglist.txt "${bootstrap}"/opt
+	fi
 fi
+
+# Build the latest Arch AUR wine-stable package with an isolated /opt prefix.
+echo "Building Arch-native Wine stable in /opt/wine-stable..."
+if ! CHROOT_AUR=1 HOME=/home/aur run_in_chroot bash -c '
+	set -e
+	cd /home/aur
+	paru --clonedir /home/aur -a -G wine-stable
+	cd /home/aur/wine-stable
+
+	sed -i \
+		-e "s|--prefix=/usr|--prefix=/opt/wine-stable|g" \
+		-e "s|--libdir=/usr/lib32|--libdir=/opt/wine-stable/lib32|g" \
+		-e "s|--libdir=/usr/lib|--libdir=/opt/wine-stable/lib|g" \
+		-e "s|prefix=\"\$pkgdir/usr\"|prefix=\"\$pkgdir/opt/wine-stable\"|g" \
+		-e "s|libdir=\"\$pkgdir/usr/lib32\"|libdir=\"\$pkgdir/opt/wine-stable/lib32\"|g" \
+		-e "s|libdir=\"\$pkgdir/usr/lib\"|libdir=\"\$pkgdir/opt/wine-stable/lib\"|g" \
+		-e "s|dlldir=\"\$pkgdir/usr/lib32/wine\"|dlldir=\"\$pkgdir/opt/wine-stable/lib32/wine\"|g" \
+		-e "s|dlldir=\"\$pkgdir/usr/lib/wine\"|dlldir=\"\$pkgdir/opt/wine-stable/lib/wine\"|g" \
+		PKGBUILD
+
+	if grep -Eq -- "--prefix=/usr|--libdir=/usr/lib(32)?|prefix=\"\$pkgdir/usr\"|libdir=\"\$pkgdir/usr/lib|dlldir=\"\$pkgdir/usr/lib" PKGBUILD; then
+		echo "ERROR: Could not relocate every Wine stable install path"
+		exit 1
+	fi
+
+	if ! gpg --list-keys DA23579A74D4AD9AF9D3F945CEFAC8EAAF17519D >/dev/null 2>&1; then
+		gpg --keyserver hkps://keyserver.ubuntu.com --recv-keys DA23579A74D4AD9AF9D3F945CEFAC8EAAF17519D
+	fi
+	makepkg --syncdeps --noconfirm --cleanbuild
+
+	pkgfile="$(find . -maxdepth 1 -type f -name "wine-stable-*.pkg.tar.zst" -print -quit)"
+	if [ -z "${pkgfile}" ]; then
+		echo "ERROR: Wine stable package was not created"
+		exit 1
+	fi
+	tar --zstd -xpf "${pkgfile}" -C / opt/wine-stable
+	test -x /opt/wine-stable/bin/wine
+	/opt/wine-stable/bin/wine --version > /opt/wine-stable/version
+'; then
+	echo "ERROR: Failed to build Arch-native Wine stable"
+	unmount_chroot
+	exit 1
+fi
+rm -rf "${bootstrap}"/home/aur
 
 run_in_chroot pacman -Rdd --noconfirm linux mkinitcpio mkinitcpio-busybox
 
@@ -382,6 +427,7 @@ echo "Heronite ${HERONITE_VERSION} installed successfully (binary: /usr/bin/hero
 # --- End: Heronite installation ---
 
 clear
+echo "Wine stable installed at /opt/wine-stable/bin/wine"
 echo "Done"
 
 if [ -f "${bootstrap}"/opt/bad_aur_pkglist.txt ]; then

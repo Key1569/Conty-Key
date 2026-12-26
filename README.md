@@ -497,6 +497,8 @@ If you just want a sandboxing functionality but don't need a container with a fu
 
 Conty releases from the releases page include `Wine-Proton`, and if you build your own Conty you will get `Wine-Staging` by default (but you can change that).
 
+Custom builds also compile the latest Arch AUR `wine-stable` package with a separate `/opt/wine-stable` prefix, so it does not replace the default Wine runner. Select `/opt/wine-stable/bin/wine` in Lutris to use Wine stable for a game.
+
 As for prefix management, it's the same as with any other Wine build, the container does not affect it. The default prefix is `~/.wine`, but you can specify a custom prefix path with the `WINEPREFIX` environment variable.
 
 `DXVK` and `vkd3d-proton` are not installed by default (unless they are already in your prefix), but can be easily installed, for example, via `winetricks` if you need them:
