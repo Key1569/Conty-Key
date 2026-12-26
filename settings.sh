@@ -52,7 +52,7 @@ PACKAGES=(
 	libretro-yabause lsfg-vk-git protonplus umu-launcher
 	# extra
 	nano ttf-dejavu ttf-liberation mpv pcmanfm lutris
-	btop speedcrunch gpicview openbox vlc vlc-plugins-all gst-plugin-pipewire
+	btop speedcrunch gpicview openbox gst-plugin-pipewire
 	yt-dlp minizip gnome-themes-extra
 	ffmpegthumbnailer tmux libisoburn libxi fastfetch xapp
 )
@@ -60,7 +60,7 @@ PACKAGES=(
 # If you want to install AUR packages, specify them in this variable
 AUR_PACKAGES=(
     gtk2-ng-git lib32-gtk2 onlyoffice-bin lib32-giflib lib32-libcanberra
-    wine-tkg-staging-wow64-bin lib32-sdl2-compat
+    wine-tkg-staging-bin lib32-sdl2-compat
     lib32-libevdev lib32-ffmpeg
 )
 
