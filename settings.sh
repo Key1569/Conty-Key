@@ -17,6 +17,30 @@ PACKAGES=(
 	vulkan-icd-loader vulkan-mesa-layers
 	libva-intel-driver
 	intel-media-driver mesa-utils vulkan-tools libva-utils
+	# gstreamer
+	gstreamer gst-plugins-base gst-plugins-base-libs
+	gst-plugins-good gst-plugins-bad gst-plugins-bad-libs
+	gst-plugins-ugly gst-libav gst-python gst-devtools
+	gst-devtools-libs gst-editing-services gst-rtsp-server
+	gstreamer-docs gst-webrtc-signalling-server gst-plugin-pipewire
+	gst-plugin-va gst-plugin-qsv gst-plugin-msdk gst-plugin-hip
+	gst-plugin-wpe2 gst-plugin-gtk gst-plugin-gtk4 gst-plugin-qmlgl
+	gst-plugin-qml6 gst-plugin-opencv gst-plugin-libcamera gst-plugin-onnx
+	gst-plugin-aws gst-plugin-cdg gst-plugin-claxon gst-plugin-fallbackswitch
+	gst-plugin-ffv1 gst-plugin-gif gst-plugin-gopbuffer gst-plugin-hlssink3
+	gst-plugin-hsv gst-plugin-json gst-plugin-lewton gst-plugin-livesync
+	gst-plugin-mpegtslive gst-plugin-originalbuffer gst-plugin-quinn
+	gst-plugin-raptorq gst-plugin-rav1e gst-plugin-regex
+	gst-plugin-reqwest gst-plugin-rsaudiofx gst-plugin-rsclosedcaption
+	gst-plugin-rsfile gst-plugin-rsflv gst-plugin-rsinter gst-plugin-rsonvif
+	gst-plugin-rspng gst-plugin-rsrtp gst-plugin-rsrtsp gst-plugin-rstracers
+	gst-plugin-rsvideofx gst-plugin-rswebp gst-plugin-rswebrtc gst-plugin-sodium
+	gst-plugin-spotify gst-plugin-textahead gst-plugin-textwrap gst-plugin-threadshare
+	gst-plugin-togglerecord gst-plugin-webrtchttp gst-plugin-dav1d gst-plugin-elevenlabs
+	gst-plugin-hlsmultivariantsink gst-plugin-skia gst-plugin-speechmatics gst-plugin-streamgrouper
+	gst-plugin-uriplaylistbin gst-plugin-burn gst-plugin-csound gst-plugin-debugseimetainserter
+	gst-plugin-deepgram gst-plugin-demucs gst-plugin-icecast gst-plugin-isobmff gst-plugin-rsanalytics
+	gst-plugin-rsaudioparsers gst-plugin-textaccumulate gst-plugin-whisper
 	# wine
 	freetype2 libxft
 	flex fluidsynth ibus
@@ -27,17 +51,15 @@ PACKAGES=(
 	glibc libx11 libxcursor
 	libxau libxcb libxdmcp
 	krb5 libpulse alsa-plugins
-	giflib gst-libav gst-plugins-ugly vpl-gpu-rt
-	gst-plugins-bad gst-plugins-bad-libs gst-plugin-va
-	gst-plugins-base-libs gst-plugins-base gst-plugins-good gstreamer
+	giflib vpl-gpu-rt
 	libpng v4l-utils ocl-icd
 	libpng avisynthplus frei0r-plugins intel-media-sdk ladspa
 	libgpg-error libjpeg-turbo
 	libgcrypt ncurses ocl-icd
 	libxcrypt-compat libva sqlite
 	gtk3 vulkan-icd-loader
-	sdl2-compat sdl3 vkd3d libgphoto2 gst-plugin-opencv
-	libnm libcanberra gst-plugin-gtk gst-plugin-hip gst-plugin-msdk
+	sdl2-compat sdl3 vkd3d libgphoto2
+	libnm libcanberra
 	cabextract wget gamemode mangohud
 	# development
 	base-devel git
@@ -51,7 +73,7 @@ PACKAGES=(
 	libretro-yabause lsfg-vk-git
 	# extra
 	nano ttf-dejavu ttf-liberation mpv pcmanfm lutris
-	btop speedcrunch gpicview openbox gst-plugin-pipewire
+	btop speedcrunch gpicview openbox
 	yt-dlp minizip gnome-themes-extra
 	ffmpegthumbnailer tmux libisoburn libxi fastfetch xapp
 )
