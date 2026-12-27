@@ -6,45 +6,44 @@
 # packages from the Chaotic-AUR repo
 PACKAGES=(
 	# audio
-	alsa-lib lib32-alsa-lib alsa-plugins lib32-alsa-plugins libpulse
-	lib32-libpulse alsa-tools alsa-utils pipewire lib32-pipewire pipewire-pulse
-	pipewire-jack lib32-pipewire-jack sndio lib32-sndio
+	alsa-lib alsa-plugins libpulse
+	alsa-tools alsa-utils pipewire pipewire-pulse
+	pipewire-jack sndio
 	# core
-	xorg-xwayland qt6-wayland wayland lib32-wayland qt5-wayland xorg-server-xephyr gamescope
+	xorg-xwayland qt6-wayland wayland qt5-wayland xorg-server-xephyr gamescope
 	# video
-	mesa lib32-mesa vulkan-radeon lib32-vulkan-radeon
-	vulkan-intel lib32-vulkan-intel vulkan-swrast lib32-vulkan-swrast
-	vulkan-icd-loader lib32-vulkan-icd-loader vulkan-mesa-layers
-	lib32-vulkan-mesa-layers libva-intel-driver lib32-libva-intel-driver
-	intel-media-driver mesa-utils vulkan-tools libva-utils lib32-mesa-utils
+	mesa vulkan-radeon
+	vulkan-intel vulkan-swrast
+	vulkan-icd-loader vulkan-mesa-layers
+	libva-intel-driver
+	intel-media-driver mesa-utils vulkan-tools libva-utils
 	# wine
-	freetype2 lib32-freetype2 libxft lib32-libxft
-	flex fluidsynth ibus lib32-fontconfig
-	libxrandr lib32-libxrandr xorg-xrandr libldap lib32-libldap
-	mpg123 libxcomposite lib32-libxcomposite lib32-libxkbcommon-x11
-	libxi lib32-libxi libxinerama lib32-libxinerama libxss lib32-libxss libxrender lib32-libxrender
-	libxslt openal gcc-libs lib32-gcc-libs libxext lib32-libxext libxfixes lib32-libxfixes
-	glibc lib32-glibc libx11 lib32-libx11 libxcursor lib32-libxcursor
-	libxau lib32-libxau libxcb lib32-libxcb libxdmcp lib32-libxdmcp
-	krb5 lib32-krb5 libpulse lib32-libpulse alsa-plugins lib32-libxml2
-	lib32-alsa-plugins alsa-lib lib32-alsa-lib gnutls lib32-gnutls
-	giflib gst-libav gst-plugins-ugly lib32-libxdamage vpl-gpu-rt
-	gst-plugins-bad gst-plugins-bad-libs gst-plugin-va lib32-libxxf86vm
+	freetype2 libxft
+	flex fluidsynth ibus
+	libxrandr xorg-xrandr libldap
+	mpg123 libxcomposite
+	libxi libxinerama libxss libxrender
+	libxslt openal gcc-libs libxext libxfixes
+	glibc libx11 libxcursor
+	libxau libxcb libxdmcp
+	krb5 libpulse alsa-plugins
+	giflib gst-libav gst-plugins-ugly vpl-gpu-rt
+	gst-plugins-bad gst-plugins-bad-libs gst-plugin-va
 	gst-plugins-base-libs gst-plugins-base gst-plugins-good gstreamer
-	libpng lib32-libpng v4l-utils ocl-icd lib32-ocl-icd lib32-libxkbcommon
-	libpng lib32-libpng avisynthplus frei0r-plugins intel-media-sdk ladspa
-	libgpg-error lib32-libgpg-error libjpeg-turbo lib32-libjpeg-turbo
-	libgcrypt lib32-libgcrypt ncurses lib32-ncurses ocl-icd lib32-ocl-icd
-	libxcrypt-compat lib32-libxcrypt-compat libva lib32-libva sqlite lib32-sqlite
-	gtk3 lib32-gtk3 vulkan-icd-loader lib32-vulkan-icd-loader lib32-libdecor
-	sdl2-compat sdl3 lib32-sdl3 vkd3d lib32-vkd3d libgphoto2 gst-plugin-opencv
-	libnm lib32-libnm libcanberra gst-plugin-gtk gst-plugin-hip gst-plugin-msdk
-	cabextract wget gamemode lib32-gamemode mangohud lib32-mangohud lib32-libxi
+	libpng v4l-utils ocl-icd
+	libpng avisynthplus frei0r-plugins intel-media-sdk ladspa
+	libgpg-error libjpeg-turbo
+	libgcrypt ncurses ocl-icd
+	libxcrypt-compat libva sqlite
+	gtk3 vulkan-icd-loader
+	sdl2-compat sdl3 vkd3d libgphoto2 gst-plugin-opencv
+	libnm libcanberra gst-plugin-gtk gst-plugin-hip gst-plugin-msdk
+	cabextract wget gamemode mangohud
 	# development
 	base-devel git
 	# gaming
-	python-protobuf pango cairo lib32-pango lib32-cairo at-spi2-core
-	glib2 lib32-glib2 libxtst lib32-libxtst
+	python-protobuf pango cairo at-spi2-core
+	glib2 libxtst
 	retroarch retroarch-assets-ozone libretro-beetle-psx-hw
 	libretro-blastem libretro-bsnes libretro-dolphin
 	libretro-gambatte libretro-melonds libretro-mgba libretro-nestopia
@@ -59,9 +58,8 @@ PACKAGES=(
 
 # If you want to install AUR packages, specify them in this variable
 AUR_PACKAGES=(
-    gtk2-ng-git lib32-gtk2 onlyoffice-bin lib32-giflib lib32-libcanberra
-    wine-tkg-staging-wow64-bin lib32-sdl2-compat
-    lib32-libevdev lib32-ffmpeg
+    gtk2-ng-git onlyoffice-bin
+    wine-tkg-staging-wow64-bin
 )
 
 # ALHP is a repository containing packages from the official Arch Linux
