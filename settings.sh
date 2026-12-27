@@ -60,7 +60,7 @@ PACKAGES=(
 # If you want to install AUR packages, specify them in this variable
 AUR_PACKAGES=(
     gtk2-ng-git lib32-gtk2 onlyoffice-bin lib32-giflib lib32-libcanberra
-    wine-tkg-staging-bin lib32-sdl2-compat
+    wine-tkg-staging-wow64-bin lib32-sdl2-compat
     lib32-libevdev lib32-ffmpeg
 )
 
