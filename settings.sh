@@ -48,7 +48,7 @@ PACKAGES=(
 	libretro-blastem libretro-bsnes libretro-dolphin
 	libretro-gambatte libretro-melonds libretro-mgba libretro-nestopia
 	libretro-parallel-n64 libretro-picodrive libretro-ppsspp
-	libretro-yabause lsfg-vk-git protonplus umu-launcher
+	libretro-yabause lsfg-vk-git
 	# extra
 	nano ttf-dejavu ttf-liberation mpv pcmanfm lutris
 	btop speedcrunch gpicview openbox gst-plugin-pipewire
