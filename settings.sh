@@ -58,7 +58,7 @@ PACKAGES=(
 	libgcrypt ncurses ocl-icd
 	libxcrypt-compat libva sqlite
 	gtk3 vulkan-icd-loader
-	sdl2-compat sdl3 vkd3d libgphoto2
+	sdl2-compat sdl3 libgphoto2
 	libnm libcanberra
 	cabextract wget gamemode mangohud
 	# development
@@ -73,7 +73,7 @@ PACKAGES=(
 	libretro-yabause lsfg-vk-git
 	# extra
 	nano ttf-dejavu ttf-liberation mpv pcmanfm lutris
-	btop speedcrunch gpicview openbox
+	btop speedcrunch gpicview openbox xdg-utils
 	yt-dlp minizip gnome-themes-extra
 	ffmpegthumbnailer tmux libisoburn libxi fastfetch xapp
 )
