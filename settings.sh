@@ -81,7 +81,6 @@ PACKAGES=(
 # If you want to install AUR packages, specify them in this variable
 AUR_PACKAGES=(
     gtk2-ng-git onlyoffice-bin
-    wine-tkg-staging-wow64-bin
 )
 
 # ALHP is a repository containing packages from the official Arch Linux
