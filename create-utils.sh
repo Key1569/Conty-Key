@@ -170,7 +170,7 @@ fi
 
 find utils -type f -exec strip --strip-unneeded {} \; 2>/dev/null
 
-init_program_size=50000
+init_program_size=65536
 conty_script_size="$(($(stat "${script_dir}"/conty-start.sh | grep Size | awk -F ' ' '{print $2}')+5000))"
 bash_size="$(stat utils/bash | grep Size | awk -F ' ' '{print $2}')"
 
@@ -185,6 +185,11 @@ musl-gcc -o init -static init.c
 strip --strip-unneeded init
 
 padding_size="$((init_program_size-$(stat init | grep Size | awk -F ' ' '{print $2}')))"
+
+if [ "${padding_size}" -lt 0 ]; then
+	echo "Compiled initializer exceeds its reserved size"
+	exit 1
+fi
 
 if [ "${padding_size}" -gt 0 ]; then
 	dd if=/dev/zero of=padding bs=1 count="${padding_size}" &>/dev/null
