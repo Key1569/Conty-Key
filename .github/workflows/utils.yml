@@ -50,6 +50,22 @@ jobs:
           tar xf utils_dwarfs.tar.gz
           rm utils_dwarfs.tar.gz
           mv utils-bak/* utils
+          init_program_size=65536
+          bash_size="$(stat -c '%s' utils/bash)"
+          script_size="$(($(stat -c '%s' conty-start.sh) + 5000))"
+          sed -e "s/#define SCRIPT_SIZE 0/#define SCRIPT_SIZE ${script_size}/" \
+              -e "s/#define BASH_SIZE 0/#define BASH_SIZE ${bash_size}/" \
+              -e "s/#define PROGRAM_SIZE 0/#define PROGRAM_SIZE ${init_program_size}/" \
+              init.c > init-build.c
+          musl-gcc -o init -static init-build.c
+          strip --strip-unneeded init
+          if [ "$(stat -c '%s' init)" -gt "${init_program_size}" ]; then
+              echo "Compiled initializer exceeds its reserved size"
+              exit 1
+          fi
+          truncate -s "${init_program_size}" init
+          mv init utils/init
+          rm init-build.c
           for binary in init bash busybox bwrap unionfs unionfs3 mkdwarfs \
                         dwarfsextract dwarfs dwarfs3; do
               if [ ! -x "utils/${binary}" ]; then
