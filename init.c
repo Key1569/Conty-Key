@@ -3,8 +3,9 @@
 #define _GNU_SOURCE
 
 #include <stdio.h>
-#include <sys/mman.h>
 #include <unistd.h>
+
+extern char **environ;
 
 // Replace all 0 below before compilation
 
@@ -31,19 +32,29 @@ int main(int argc, char* argv[])
 	}
 
 	char program_path[8192] = { 0 };
-	int binary_code[BASH_SIZE + 1];
 	char bash_script[SCRIPT_SIZE + 1];
 
-	readlink("/proc/self/exe", program_path, sizeof program_path);
+	if (readlink("/proc/self/exe", program_path, sizeof program_path) < 0) {
+		perror("readlink /proc/self/exe");
+		return 1;
+	}
+
 	FILE *current_program = fopen(program_path, "rb");
-	int bash_binary = memfd_create("bash-static", 0);
+	if (current_program == NULL) {
+		perror("open Conty executable");
+		return 1;
+	}
 
-	fseek(current_program, PROGRAM_SIZE, 0);
-	fread(binary_code, BASH_SIZE, 1, current_program);
-	write(bash_binary, binary_code, BASH_SIZE);
-
-	fseek(current_program, PROGRAM_SIZE + BASH_SIZE, 0);
-	fread(bash_script, SCRIPT_SIZE, 1, current_program);
+	if (fseek(current_program, PROGRAM_SIZE + BASH_SIZE, SEEK_SET) != 0) {
+		perror("seek to embedded Conty script");
+		fclose(current_program);
+		return 1;
+	}
+	if (fread(bash_script, SCRIPT_SIZE, 1, current_program) != 1) {
+		fprintf(stderr, "Could not read the embedded Conty script.\n");
+		fclose(current_program);
+		return 1;
+	}
 	fclose(current_program);
 
 	char * bash_args[MAX_ARGS_NUMBER + 5] = {program_path, "-c", "--", bash_script, argv[0]};
@@ -54,8 +65,9 @@ int main(int argc, char* argv[])
 	}
 	bash_args[k] = NULL;
 
-	fexecve(bash_binary, bash_args, environ);
-	printf("Failed to execute builtin bash-static");
+	execve("/bin/bash", bash_args, environ);
+	execve("/usr/bin/bash", bash_args, environ);
+	fprintf(stderr, "Conty requires Bash at /bin/bash or /usr/bin/bash.\n");
 
-    return 0;
+	return 1;
 }

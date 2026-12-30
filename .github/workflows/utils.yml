@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - 'create-utils.sh'
+      - 'init.c'
   workflow_dispatch:
 
 jobs:
