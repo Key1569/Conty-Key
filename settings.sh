@@ -21,7 +21,8 @@ PACKAGES=(
 	gstreamer gst-plugins-base gst-plugins-base-libs
 	gst-plugins-good gst-plugins-bad gst-plugins-bad-libs
 	gst-plugins-ugly gst-libav gst-python gst-devtools
-	gst-devtools-libs gst-editing-services gst-rtsp-server
+	# gst-editing-services triggers a documented Wine GStreamer prefix hang.
+	gst-devtools-libs gst-rtsp-server
 	gstreamer-docs gst-webrtc-signalling-server gst-plugin-pipewire
 	gst-plugin-va gst-plugin-qsv gst-plugin-msdk gst-plugin-hip
 	gst-plugin-wpe2 gst-plugin-gtk gst-plugin-gtk4 gst-plugin-qmlgl
@@ -59,6 +60,8 @@ PACKAGES=(
 	libxcrypt-compat libva sqlite
 	gtk3 vulkan-icd-loader
 	sdl2-compat sdl3 libgphoto2
+	# Wine portable needs FFmpeg 4.4 SONAMEs and these optional Unix drivers.
+	ffmpeg4.4 libpcap pcsclite sane libusb libxkbcommon
 	libnm libcanberra
 	cabextract wget gamemode mangohud
 	# development
