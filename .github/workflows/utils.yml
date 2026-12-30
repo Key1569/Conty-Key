@@ -26,7 +26,8 @@ jobs:
                  zstd libarchive libunwind google-glog gtest fmt gflags \
                  double-conversion cmake ruby-ronn libevent libdwarf git \
                  clang libsodium liburing libaio musl kernel-headers-musl utf8cpp \
-                 chrono-date python python-mistletoe range-v3 nlohmann-json meson
+                 chrono-date python python-mistletoe python-markdown-it-py \
+                 range-v3 nlohmann-json meson
           build_dwarfs=false ./create-utils.sh
           tar xf utils.tar.gz
           mv utils utils-bak
@@ -49,6 +50,13 @@ jobs:
           tar xf utils_dwarfs.tar.gz
           rm utils_dwarfs.tar.gz
           mv utils-bak/* utils
+          for binary in init bash busybox bwrap unionfs unionfs3 mkdwarfs \
+                        dwarfsextract dwarfs dwarfs3; do
+              if [ ! -x "utils/${binary}" ]; then
+                  echo "Required utility is missing: ${binary}"
+                  exit 1
+              fi
+          done
           tar -zcf utils_dwarfs.tar.gz utils
 
       - uses: actions/upload-artifact@v4
