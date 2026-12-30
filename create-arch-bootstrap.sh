@@ -293,6 +293,82 @@ unmount_chroot
 # Clear pacman package cache
 rm -f "${bootstrap}"/var/cache/pacman/pkg/*
 
+# Install Kron4ek's Wine Staging-TkG WoW64 portable build as the system Wine.
+WINE_VERSION="12.0-rc2"
+WINE_ARCHIVE="wine-${WINE_VERSION}-staging-tkg-amd64-wow64"
+WINE_TARBALL="${WINE_ARCHIVE}.tar.xz"
+WINE_RELEASE_URL="https://github.com/Kron4ek/Wine-Builds/releases/download/${WINE_VERSION}/${WINE_TARBALL}"
+WINE_SHA256="8d51dd93311d1c4cac463e6ea46ed7438335653db4e577ad98fcabf53da096b1"
+WINE_TMP_DIR="${bootstrap}/tmp/wine-tkg-download"
+WINE_INSTALL_DIR="${bootstrap}/opt/wine-tkg-staging-wow64"
+mkdir -p "${WINE_TMP_DIR}" "${WINE_INSTALL_DIR}"
+echo "Downloading Kron4ek Wine Staging-TkG ${WINE_VERSION} WoW64..."
+if ! curl -fL --retry 3 -o "${WINE_TMP_DIR}/${WINE_TARBALL}" "${WINE_RELEASE_URL}"; then
+	echo "ERROR: Wine Staging-TkG ${WINE_VERSION} portable download failed."
+	exit 1
+fi
+if ! printf '%s  %s\n' "${WINE_SHA256}" "${WINE_TMP_DIR}/${WINE_TARBALL}" | sha256sum -c -; then
+	echo "ERROR: Wine Staging-TkG ${WINE_VERSION} checksum verification failed."
+	exit 1
+fi
+if ! tar -tf "${WINE_TMP_DIR}/${WINE_TARBALL}" > "${WINE_TMP_DIR}/archive-files.txt"; then
+	echo "ERROR: Wine Staging-TkG ${WINE_VERSION} archive is corrupt."
+	exit 1
+fi
+for wine_archive_entry in \
+	"${WINE_ARCHIVE}/bin/wine" \
+	"${WINE_ARCHIVE}/bin/winecfg" \
+	"${WINE_ARCHIVE}/bin/wineserver" \
+	"${WINE_ARCHIVE}/lib/wine/i386-windows/" \
+	"${WINE_ARCHIVE}/lib/wine/x86_64-windows/" \
+	"${WINE_ARCHIVE}/lib/wine/x86_64-unix/"; do
+	if ! grep -Fxq "${wine_archive_entry}" "${WINE_TMP_DIR}/archive-files.txt"; then
+		echo "ERROR: Wine Staging-TkG archive is missing ${wine_archive_entry}."
+		exit 1
+	fi
+done
+if grep -q "^${WINE_ARCHIVE}/lib/wine/i386-unix/" "${WINE_TMP_DIR}/archive-files.txt"; then
+	echo "ERROR: Wine Staging-TkG WoW64 archive unexpectedly includes i386-unix."
+	exit 1
+fi
+if ! tar -xf "${WINE_TMP_DIR}/${WINE_TARBALL}" \
+	-C "${WINE_INSTALL_DIR}" --strip-components=1; then
+	echo "ERROR: Could not extract Wine Staging-TkG into /opt/wine-tkg-staging-wow64."
+	exit 1
+fi
+
+# Expose Wine's standard tools in PATH without installing 32-bit Unix libraries.
+for wine_tool in \
+	function_grep.pl msidb msiexec notepad regedit regsvr32 widl wine wineboot \
+	winebuild winecfg wineconsole winecpp winedbg winedump winefile wineg++ \
+	winegcc winemaker winemine winepath wineserver wmc wrc; do
+	wine_tool_path="${WINE_INSTALL_DIR}/bin/${wine_tool}"
+	if [ -x "${wine_tool_path}" ]; then
+		if [ -e "${bootstrap}/usr/bin/${wine_tool}" ] \
+			&& [ ! -L "${bootstrap}/usr/bin/${wine_tool}" ]; then
+			echo "ERROR: Refusing to replace existing /usr/bin/${wine_tool}."
+			exit 1
+		fi
+		ln -sfn "/opt/wine-tkg-staging-wow64/bin/${wine_tool}" \
+			"${bootstrap}/usr/bin/${wine_tool}"
+	fi
+done
+if [ -d "${WINE_INSTALL_DIR}/lib/wine/i386-unix" ]; then
+	echo "ERROR: Wine Staging-TkG WoW64 installation contains i386-unix."
+	exit 1
+fi
+if ! wine_version_output=$(chroot "${bootstrap}" /usr/bin/wine --version) \
+	|| [[ "${wine_version_output}" != wine-12.0rc2* ]]; then
+	echo "ERROR: Expected Wine ${WINE_VERSION}, got ${wine_version_output:-no version output}."
+	exit 1
+fi
+if chroot "${bootstrap}" pacman -Qq | grep -Eq '^lib32-'; then
+	echo "ERROR: Conty bootstrap unexpectedly contains 32-bit Linux library packages."
+	exit 1
+fi
+rm -rf "${WINE_TMP_DIR}"
+echo "Wine Staging-TkG ${WINE_VERSION} WoW64 installed as system Wine."
+
 # Create some empty files and directories
 # This is needed for bubblewrap to be able to bind real files/dirs to them
 # later in the conty-start.sh script
