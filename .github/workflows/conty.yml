@@ -36,6 +36,34 @@ jobs:
       - name: Smoke test Conty launcher
         run: test "$(timeout 30s ./conty.sh -v)" = "1.29"
 
+      - name: Smoke test Wine WoW64 runtime
+        run: |
+          set -euo pipefail
+          wine_version="$(timeout 30s ./conty.sh wine --version)"
+          [[ "${wine_version}" == wine-12.0rc2* ]]
+
+          wine_prefix="${RUNNER_TEMP}/wine-wow64-prefix"
+          mkdir -p "${wine_prefix}"
+          timeout 120s env WINEPREFIX="${wine_prefix}" ./conty.sh wineboot --init
+          test -d "${wine_prefix}/drive_c/windows/syswow64"
+          timeout 60s env WINEPREFIX="${wine_prefix}" \
+              ./conty.sh wine 'C:\windows\syswow64\cmd.exe' /c exit
+
+      - name: Verify Wine desktop and MIME integration
+        run: |
+          set -euo pipefail
+          export HOME="${RUNNER_TEMP}/conty-home"
+          mkdir -p "${HOME}"
+          test ! -e "${HOME}/.local/share/applications/Conty"
+          timeout 90s ./conty.sh -d
+
+          wine_desktop="${HOME}/.local/share/applications/Conty/wine-conty.desktop"
+          test -s "${wine_desktop}"
+          grep -Fq 'application/x-ms-dos-executable' "${wine_desktop}"
+          grep -Fq 'application/x-msi' "${wine_desktop}"
+          grep -Fq 'conty.sh' "${wine_desktop}"
+          grep -Fq 'wine start /unix %f' "${wine_desktop}"
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:

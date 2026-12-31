@@ -319,6 +319,7 @@ for wine_archive_entry in \
 	"${WINE_ARCHIVE}/bin/wine" \
 	"${WINE_ARCHIVE}/bin/winecfg" \
 	"${WINE_ARCHIVE}/bin/wineserver" \
+	"${WINE_ARCHIVE}/share/applications/wine.desktop" \
 	"${WINE_ARCHIVE}/lib/wine/i386-windows/" \
 	"${WINE_ARCHIVE}/lib/wine/x86_64-windows/" \
 	"${WINE_ARCHIVE}/lib/wine/x86_64-unix/"; do
@@ -355,6 +356,17 @@ for wine_tool in \
 done
 if [ -d "${WINE_INSTALL_DIR}/lib/wine/i386-unix" ]; then
 	echo "ERROR: Wine Staging-TkG WoW64 installation contains i386-unix."
+	exit 1
+fi
+if ! grep -Fq "application/x-ms-dos-executable" \
+	"${WINE_INSTALL_DIR}/share/applications/wine.desktop"; then
+	echo "ERROR: Wine desktop entry is missing the Windows executable MIME type."
+	exit 1
+fi
+install -D -m 644 "${WINE_INSTALL_DIR}/share/applications/wine.desktop" \
+	"${bootstrap}/usr/share/applications/wine.desktop"
+if ! chroot "${bootstrap}" update-desktop-database -q /usr/share/applications; then
+	echo "ERROR: Could not update the desktop application database for Wine."
 	exit 1
 fi
 if ! wine_version_output=$(chroot "${bootstrap}" /usr/bin/wine --version) \

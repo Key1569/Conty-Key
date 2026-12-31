@@ -495,7 +495,9 @@ If you just want a sandboxing functionality but don't need a container with a fu
 
 ### About Wine
 
-Conty releases from the releases page include `Wine-Proton`, and if you build your own Conty you will get `Wine-Staging` by default (but you can change that).
+The `pure64-w12.0rc2` build includes Kron4ek's Wine Staging-TkG 12.0-rc2 WoW64 portable build as Conty's system Wine. It includes the 32-bit Windows components without installing Linux `lib32-*` packages. Lutris is included in Conty; launch it with `./conty.sh lutris` to use this Wine installation. A Lutris installation on the host cannot discover Wine inside the Conty image automatically.
+
+The Wine desktop entry registers Windows executable and installer MIME types inside Conty. Run `./conty.sh -d` to export its desktop entry to the host application menu; this provides file-manager launching, but does not install the container's Wine as a host-wide Wine runner.
 
 As for prefix management, it's the same as with any other Wine build, the container does not affect it. The default prefix is `~/.wine`, but you can specify a custom prefix path with the `WINEPREFIX` environment variable.
 
